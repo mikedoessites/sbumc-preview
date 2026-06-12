@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>St. Barnabas United Methodist Church | Arlington, TX</title>
+  <meta name="description" content="St. Barnabas United Methodist Church in Arlington, TX. Join us for worship, community, and making a difference. Traditional and modern services available.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "St. Barnabas United Methodist Church",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "5011 W Pleasant Ridge Rd",
+      "addressLocality": "Arlington",
+      "addressRegion": "TX",
+      "postalCode": "76016",
+      "addressCountry": "US"
+    },
+    "telephone": "+18174831667",
+    "email": "info@sbumc.org",
+    "url": "https://sbumc.org",
+    "sameAs": ["https://www.facebook.com", "https://www.youtube.com", "https://www.instagram.com"],
+    "openingHours": ["Su 08:30-12:00", "We 19:00-20:30"]
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0D3B5E;
+      --navy-dark: #0a2e4a;
+      --teal: #2A7F9E;
+      --teal-light: #6BAFCA;
+      --gold: #C9973A;
+      --gold-dark: #b0832e;
+      --cream: #FAF8F5;
+      --sand: #F0EBE3;
+      --text: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --radius: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      box-shadow: 0 2px 12px rgba(13,59,94,0.18);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .nav-logo img { height: 44px; width: auto; }
+
+    .nav-logo-text { display: none; }
+
+    @media (min-width: 640px) {
+      .nav-logo-text {
+        display: block;
+        font-family: Georgia, serif;
+        font-size: 13px;
+        font-weight: bold;
+        line-height: 1.3;
+        color: #fff;
+        max-width: 160px;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 4px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links li { position: relative; }
+
+    .nav-links a {
+      display: block;
+      padding: 8px 12px;
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+
+    .nav-links .dropdown:hover > .dropdown-menu,
+    .nav-links .dropdown:focus-within > .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    .dropdown-menu {
+      display: block;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      background: var(--navy-dark);
+      border-radius: var(--radius);
+      min-width: 200px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      padding: 6px 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, visibility 0s linear 0.4s;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 18px;
+      border-radius: 0;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu a:hover { background: rgba(255,255,255,0.08); }
+
+    .btn-give-nav {
+      background: var(--gold);
+      color: #fff !important;
+      padding: 9px 20px !important;
+      border-radius: 6px !important;
+      font-weight: 700 !important;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      transition: background 0.18s, transform 0.12s !important;
+    }
+
+    .btn-give-nav:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    @media (min-width: 900px) { .nav-hamburger { display: none; } }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      background: var(--navy-dark);
+      padding: 16px 24px 24px;
+    }
+
+    .nav-mobile.open { display: block; }
+
+    .nav-mobile ul { list-style: none; }
+
+    .nav-mobile ul li a {
+      display: block;
+      padding: 11px 0;
+      color: rgba(255,255,255,0.85);
+      font-size: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-mobile ul li a:hover { color: #fff; }
+
+    .nav-mobile ul li:last-child a { border-bottom: none; }
+
+    .nav-mobile .sub { padding-left: 16px; font-size: 14px; }
+
+    .nav-mobile .btn-give-mobile {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--gold);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ── SERVICE TIMES BAR ── */
+    .service-bar {
+      background: var(--teal);
+      color: #fff;
+      padding: 14px 24px;
+    }
+
+    .service-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .service-bar-inner { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .service-item { text-align: center; }
+
+    .service-item strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .service-item span { font-size: 13px; opacity: 0.9; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* Fading background layer */
+    .scroll-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .scroll-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .scroll-bg-dim { position: absolute; inset: 0; background: rgba(13,59,94,0.55); }
+
+    /* Expanding slideshow container */
+    .scroll-media {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,0,0,0.35);
+      width: 300px;
+      height: 400px;
+    }
+
+    .scroll-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      pointer-events: none;
+      width: 100%;
+    }
+    .hero-inner .btn { pointer-events: auto; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: var(--teal-light);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      will-change: opacity;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title-part {
+      display: block;
+      line-height: 1.15;
+      will-change: transform;
+    }
+    .hero-title-gold { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.78);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+      will-change: opacity;
+    }
+
+    .hero-btns-expansion {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scroll-hint {
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 28px;
+      animation: hint-bounce 2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes hint-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(201,151,58,0.35);
+    }
+
+    .btn-gold:hover { background: var(--gold-dark); box-shadow: 0 6px 20px rgba(201,151,58,0.45); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .btn-outline:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(13,59,94,0.3);
+    }
+
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 72px 24px;
+    }
+
+    .section-sand { background: var(--sand); }
+    .section-navy { background: var(--navy); color: #fff; }
+    .section-teal { background: var(--teal); color: #fff; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .section-navy .section-header h2,
+    .section-teal .section-header h2 { color: #fff; }
+
+    .section-header p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-navy .section-header p,
+    .section-teal .section-header p { color: rgba(255,255,255,0.75); }
+
+    .divider {
+      width: 56px;
+      height: 3px;
+      background: var(--gold);
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── CARDS ── */
+    .card-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) { .card-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 768px) { .card-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 900px) { .card-grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 900px) { .card-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(13,59,94,0.07), 0 1px 3px rgba(13,59,94,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(13,59,94,0.12), 0 2px 8px rgba(13,59,94,0.06);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 14px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .card-link:hover { border-color: var(--teal); }
+
+    /* ── CONNECTS ── */
+    .connects-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .connects-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .connect-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(13,59,94,0.08);
+      transition: transform 0.2s;
+    }
+
+    .connect-card:hover { transform: translateY(-4px); }
+
+    .connect-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 30px;
+    }
+
+    .connect-icon-god { background: #E8F4F8; }
+    .connect-icon-others { background: #FEF3E2; }
+    .connect-icon-world { background: #E8F4F0; }
+
+    .connect-card h3 {
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .connect-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ── WELCOME SECTION ── */
+    .welcome-grid {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .welcome-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .welcome-img {
+      background: var(--teal);
+      border-radius: 12px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .welcome-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+    .welcome-text h2 {
+      font-size: clamp(26px, 3vw, 36px);
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .welcome-text p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--navy-dark);
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(26px, 3.5vw, 40px);
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: rgba(255,255,255,0.72);
+      font-size: 17px;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-banner-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── FIREWOOD ── */
+    .firewood-banner {
+      background: #F7F0E6;
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .firewood-banner h3 { color: var(--navy); font-size: 18px; margin-bottom: 6px; }
+    .firewood-banner p { font-size: 14px; color: var(--text-muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.8);
+      padding: 56px 24px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 40px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 900px) {
+      .footer-inner { grid-template-columns: 1.8fr 1fr 1fr; }
+    }
+
+    .footer-brand img { height: 48px; margin-bottom: 14px; }
+
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+
+    .footer-social { display: flex; gap: 12px; margin-bottom: 20px; }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      font-size: 14px;
+      transition: background 0.18s;
+    }
+
+    .footer-social a:hover { background: rgba(255,255,255,0.2); }
+
+    .footer-col h4 {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 16px;
+      font-weight: bold;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li { margin-bottom: 8px; }
+
+    .footer-col ul li a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.15s;
+    }
+
+    .footer-col ul li a:hover { color: #fff; }
+
+    .footer-contact p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .footer-contact a { color: rgba(255,255,255,0.75); }
+    .footer-contact a:hover { color: #fff; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+    .footer-give {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: background 0.15s;
+    }
+
+    .footer-give:hover { background: var(--gold-dark); }
+
+    /* ── HERO SLIDESHOW ── */
+    .hero, .page-hero { position:relative; overflow:hidden; }
+    .hs-wrap { position:absolute; inset:0; z-index:0; }
+    .hs-slide { position:absolute; inset:0; opacity:0; transition:opacity 1.4s ease; background-size:cover; background-position:center; }
+    .hs-slide::after { content:''; position:absolute; inset:0; background:linear-gradient(160deg,rgba(13,59,94,0.65) 0%,rgba(13,59,94,0.8) 100%); }
+    .hs-slide.hs-active { opacity:1; }
+    .hero-inner, .page-hero-inner, .hero-text-inner { position:relative; z-index:2; }
+    .hero-text { position:relative; z-index:2; }
+    .hs-dots { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:4; }
+    .hs-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.4); cursor:pointer; border:none; padding:0; transition:background 0.2s; }
+    .hs-dot.hs-on { background:#C9973A; }
+    .hs-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:#fff; width:44px; height:44px; border-radius:50%; cursor:pointer; font-size:24px; z-index:4; line-height:1; transition:background 0.18s; display:flex; align-items:center; justify-content:center; }
+    .hs-nav:hover { background:rgba(255,255,255,0.28); }
+    .hs-prev { left:16px; }
+    .hs-next { right:16px; }
+  
+    /* focus-visible */
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .btn:focus-visible, .nav-links a:focus-visible, .footer-social a:focus-visible,
+    .footer-give:focus-visible, .card-link:focus-visible, .btn-give-nav:focus-visible,
+    .btn-give-mobile:focus-visible, .hs-nav:focus-visible, .hs-dot:focus-visible {
+      outline: 3px solid var(--gold); outline-offset: 3px;
+    }
+    /* text-wrap balance headings */
+    h1, h2, h3, h4 { text-wrap: balance; }
+    /* touch-action on interactive */
+    button, a, .btn, .hs-nav, .hs-dot, .nav-hamburger { touch-action: manipulation; }
+    /* prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hs-slide { transition: none !important; }
+      .card, .connect-card, .btn, .nav-links a, .footer-social a, .footer-give,
+      .card-link, .btn-give-nav { transition: none !important; }
+    }
+  
+    /* ── FOOTER REVEAL EXPAND ── */
+    .footer-expand {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--navy-dark);
+    }
+    .footer-expand-media {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      border-radius: 16px;
+      overflow: hidden;
+      width: 280px;
+      height: 200px;
+      will-change: width, height, border-radius;
+    }
+    .footer-expand-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;
+    }
+    .footer-expand-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(13,59,94,0.75) 0%, rgba(10,46,74,0.88) 100%);
+      z-index: 1; pointer-events: none;
+    }
+    .footer-expand-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 60px 24px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      pointer-events: none;
+      max-width: 640px; margin: 0 auto;
+    }
+    .footer-expand-content.fe-visible {
+      opacity: 1; transform: translateY(0); pointer-events: auto;
+    }
+    .footer-expand-content h2 {
+      font-family: Georgia, serif; font-size: clamp(26px,3.5vw,40px);
+      color: #fff; margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    .footer-expand-content p {
+      color: rgba(255,255,255,0.72); font-size: 17px;
+      max-width: 480px; margin: 0 auto 28px; line-height: 1.65;
+    }
+    .footer-expand-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    @media (prefers-reduced-motion: reduce) {
+      .footer-expand-media { transition: none !important; }
+      .footer-expand-content { transition: none !important; }
+    }
+  
+    .footer-contact-btn {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--gold);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .footer-contact-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+  
+    .footer-subscribe-form { margin-top: 18px; }
+    .footer-subscribe-form label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 8px;
+    }
+    .footer-subscribe-row {
+      display: flex;
+      gap: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .footer-subscribe-input {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .footer-subscribe-input::placeholder { color: rgba(255,255,255,0.4); }
+    .footer-subscribe-input:focus { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.35); }
+    .footer-subscribe-btn {
+      padding: 10px 16px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .footer-subscribe-btn:hover { background: var(--gold-dark); }
+    .footer-subscribe-msg { font-size: 12px; margin-top: 7px; min-height: 16px; }
+    .footer-subscribe-msg.success { color: #6ee7b7; }
+    .footer-subscribe-msg.error   { color: #fca5a5; }
+  
+  
+    .btn-newsletter-nav {
+      background: transparent !important;
+      color: rgba(255,255,255,0.88) !important;
+      padding: 9px 16px !important;
+      border-radius: 6px !important;
+      font-weight: 600 !important;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.3) !important;
+      transition: background 0.18s, border-color 0.18s, color 0.18s !important;
+      white-space: nowrap;
+    }
+    .btn-newsletter-nav:hover { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.6) !important; color: #fff !important; }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="St. Barnabas UMC Home">
+      <img src="StBlogo.avif" alt="St. Barnabas United Methodist Church Logo">
+      
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="about.html" aria-haspopup="menu">About ▾</a>
+        <ul class="dropdown-menu" role="list">
+          <li><a href="about.html#believe">What We Believe</a></li>
+          <li><a href="about.html#staff">Staff</a></li>
+          <li><a href="about.html#history">History</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="ministries.html" aria-haspopup="menu">Ministries ▾</a>
+        <ul class="dropdown-menu" role="list">
+          <li><a href="children.html">Children's Ministry</a></li>
+          <li><a href="youth.html">Youth Ministry</a></li>
+          <li><a href="eec.html">Early Education Center</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="connect-god.html" aria-haspopup="menu">Connect ▾</a>
+        <ul class="dropdown-menu" role="list">
+          <li><a href="connect-god.html">Connect with God</a></li>
+          <li><a href="connect-others.html">Connect with Others</a></li>
+          <li><a href="connect-world.html">Connect with the World</a></li>
+        </ul>
+      </li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="visit.html">Plan Your Visit</a></li>
+      <li><a href="https://myemail.constantcontact.com/Here-s-what-s-coming-up-at-St--Barnabas-.html?soid=1119257309254&aid=-dlJvRdX04w" class="btn-newsletter-nav" target="_blank" rel="noopener">&#128140; Newsletter</a></li>
+      <li><a href="https://www.fellowshiponegiving.com/App/Form/c066c1e6-e48a-48db-b401-77e63dc53671" target="_blank" rel="noopener" class="btn-give-nav">Give</a></li>
+    </ul>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="mobileMenu" role="region" aria-label="Mobile menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#believe" class="sub">— What We Believe</a></li>
+      <li><a href="about.html#staff" class="sub">— Staff</a></li>
+      <li><a href="about.html#history" class="sub">— History</a></li>
+      <li><a href="ministries.html">Ministries</a></li>
+      <li><a href="children.html" class="sub">— Children's Ministry</a></li>
+      <li><a href="youth.html" class="sub">— Youth Ministry</a></li>
+      <li><a href="eec.html" class="sub">— Early Education Center</a></li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li><a href="connect-god.html">Connect</a></li>
+      <li><a href="connect-god.html" class="sub">— Connect with God</a></li>
+      <li><a href="connect-others.html" class="sub">— Connect with Others</a></li>
+      <li><a href="connect-world.html" class="sub">— Connect with the World</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="visit.html">Plan Your Visit</a></li>
+    </ul>
+    <a href="https://myemail.constantcontact.com/Here-s-what-s-coming-up-at-St--Barnabas-.html?soid=1119257309254&aid=-dlJvRdX04w" class="btn-give-mobile" style="background:rgba(255,255,255,0.15);margin-bottom:8px;" target="_blank" rel="noopener">&#128140; Newsletter</a>
+    <a href="https://www.fellowshiponegiving.com/App/Form/c066c1e6-e48a-48db-b401-77e63dc53671" target="_blank" rel="noopener" class="btn-give-mobile">Give</a>
+  </div>
+</nav>
+
+<!-- SERVICE TIMES BAR -->
+<div class="service-bar" role="complementary" aria-label="Service times">
+  <div class="service-bar-inner">
+    <div class="service-item">
+      <strong>Early Traditional</strong>
+      <span>Sundays · 8:30 AM</span>
+    </div>
+    <div class="service-item">
+      <strong>Traditional</strong>
+      <span>Sundays · 11:00 AM</span>
+    </div>
+    <div class="service-item">
+      <strong>Modern Worship</strong>
+      <span>Wednesdays · 7:00 PM</span>
+    </div>
+    <div class="service-item">
+      <strong>Wiggle Church</strong>
+      <span>Thursdays · 5:00 PM</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="scrollHero" aria-labelledby="hero-heading">
+  <!-- Fading background image -->
+  <div class="scroll-bg" id="scrollBg">
+    <img src="Hero_Cross-Slideshow%20(1)/inworship.png" alt="" aria-hidden="true">
+    <div class="scroll-bg-dim"></div>
+  </div>
+
+  <!-- Expanding slideshow -->
+  <div class="scroll-media" id="scrollMedia">
+    <div class="hs-wrap" aria-hidden="true">
+      <div class="hs-slide hs-active" style="background-image:url('Hero_Cross-Slideshow%20(1)/Activies2.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/Childrenactivites.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/Communitytogether.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/Familyactivites.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/H_ERO%20CROSSFADE%20SLIDESHOWCommunity.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/Hero_Crossfade_slideshow_Activites.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/Inprayer.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/WiggleChurch.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/community2.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/community3.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/community5.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/communityinaction.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/communityinprayer.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/inprayer2.png')" aria-hidden="true"></div>
+      <div class="hs-slide" style="background-image:url('Hero_Cross-Slideshow%20(1)/inworship.png')" aria-hidden="true"></div>
+    </div>
+    <div class="scroll-media-overlay" id="scrollMediaOverlay"></div>
+  </div>
+
+  <!-- Slide nav -->
+  <button class="hs-nav hs-prev" id="hsPrev" onclick="hsNav(-1)" aria-label="Previous slide">&#8249;</button>
+  <button class="hs-nav hs-next" id="hsNext" onclick="hsNav(1)" aria-label="Next slide">&#8250;</button>
+  <div class="hs-dots" id="hsDots" role="tablist" aria-label="Slideshow navigation"></div>
+
+  <!-- Text content -->
+  <div class="hero-inner" id="heroInner">
+    <span class="hero-eyebrow" id="heroEyebrow">Arlington, Texas &middot; Est. 1977</span>
+    <h1 id="hero-heading">
+      <span class="hero-title-part" id="heroTitleL">The Church That</span>
+      <span class="hero-title-part hero-title-gold" id="heroTitleR">Makes a Difference!</span>
+    </h1>
+    <p class="hero-sub" id="heroSub">Connect to God, Connect to Each Other, Connect to the World. You belong here.</p>
+    <div class="hero-btns hero-btns-expansion" id="heroBtns">
+      <a href="visit.html" class="btn btn-gold">Plan Your Visit</a>
+      <a href="sermons.html" class="btn btn-outline">Watch Sermons</a>
+      <a href="events.html" class="btn btn-outline">View Events</a>
+      <a href="https://www.fellowshiponegiving.com/App/Form/c066c1e6-e48a-48db-b401-77e63dc53671" target="_blank" rel="noopener" class="btn btn-outline">Give</a>
+    </div>
+    <p class="scroll-hint" id="scrollHint">&#8595; Scroll to explore</p>
+  </div>
+</section>
+
+<!-- CONNECTS -->
+<section class="section" aria-labelledby="connects-heading">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 id="connects-heading">How We Connect</h2>
+      <div class="divider"></div>
+      <p>Three pillars guide everything we do at St. Barnabas.</p>
+    </div>
+
+    <div class="connects-grid">
+      <a href="connect-god.html" class="connect-card" style="text-decoration:none;">
+        <div class="connect-icon connect-icon-god" aria-hidden="true">✝️</div>
+        <h3>Connect with God</h3>
+        <p>Grow deeper in faith through Sunday School, Bible studies, The Chosen series, and Spirit-filled worship every week.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="connect-others.html" class="connect-card" style="text-decoration:none;">
+        <div class="connect-icon connect-icon-others" aria-hidden="true">🤝</div>
+        <h3>Connect with Others</h3>
+        <p>Find your people through small groups, Family Game Night, men's fellowship, and community dinners at church.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="connect-world.html" class="connect-card" style="text-decoration:none;">
+        <div class="connect-icon connect-icon-world" aria-hidden="true">🌍</div>
+        <h3>Connect with the World</h3>
+        <p>Serve alongside 15 outreach programs — from feeding students to building beds for kids in need in Arlington.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES PREVIEW -->
+<section class="section section-sand" aria-labelledby="ministries-heading">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 id="ministries-heading">Our Ministries</h2>
+      <div class="divider"></div>
+      <p>Something meaningful for every stage of life.</p>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <a href="children.html" class="card" style="text-decoration:none;">
+        <div class="card-icon" aria-hidden="true">👧</div>
+        <h3>Children's Ministry</h3>
+        <p>Sunday mornings, Wednesday nights, and Wiggle Church Thursdays — engaging the Good News for kids birth–6th grade.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="youth.html" class="card" style="text-decoration:none;">
+        <div class="card-icon" aria-hidden="true">🏀</div>
+        <h3>Youth Ministry</h3>
+        <p>A safe, joyful space for 7th–12th graders to explore faith, ask questions, and discover God's calling in their lives.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="eec.html" class="card" style="text-decoration:none;">
+        <div class="card-icon" aria-hidden="true">🎨</div>
+        <h3>Early Education Center</h3>
+        <p>Christ-centered early childhood learning for infants through pre-K, integrating faith with academics and play.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="connect-god.html" class="card" style="text-decoration:none;">
+        <div class="card-icon" aria-hidden="true">📖</div>
+        <h3>Bible Studies</h3>
+        <p>Sunday School classes, Disciple Fast Track, and The Chosen Wednesday night series for adults and families.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">🙌</div>
+        <h3>Wiggle Church</h3>
+        <p>Thursday evenings at 5 PM in the gym — playtime, family worship, and a free dinner at 6 PM for all ages.</p>
+        <span style="font-size:13px;color:var(--text-muted);">Thursdays · Family Life Center</span>
+      </div>
+      <a href="connect-world.html" class="card" style="text-decoration:none;">
+        <div class="card-icon" aria-hidden="true">❤️</div>
+        <h3>Missions &amp; Outreach</h3>
+        <p>15 ways to serve — hospital volunteers, shelter meals, habitat builds, youth mission trips, and international support.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WELCOME SECTION -->
+<section class="section" aria-labelledby="welcome-heading">
+  <div class="section-inner">
+    <div class="welcome-grid">
+      <div class="welcome-img">
+        <img src="https://placehold.co/600x320/2A7F9E/ffffff?text=Welcome+to+St.+Barnabas" alt="Warm welcome at St. Barnabas United Methodist Church" loading="lazy">
+      </div>
+      <div class="welcome-text">
+        <h2 id="welcome-heading">We're Glad You're Here</h2>
+        <p>St. Barnabas UMC is a community of love, hope, and grace — for people just like you. No matter who you are or where you are in your spiritual journey, there's a place for you here.</p>
+        <p>We believe everyone makes a difference — that's what we're here for at St. Barnabas. Whether you're looking for an encouraging word, a supportive community, or a fresh start in faith, come join us this Sunday.</p>
+        <p>Services offered at 8:30 and 11:00 AM on Sundays, with children's ministries during both services.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+          <a href="visit.html" class="btn btn-navy">Plan a Visit</a>
+          <a href="connect-others.html" class="btn" style="background:var(--sand);color:var(--navy);font-weight:700;">Find a Group</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIREWOOD FUNDRAISER -->
+<section class="section section-sand" aria-labelledby="firewood-heading">
+  <div class="section-inner">
+    <div class="firewood-banner">
+      <div style="font-size:32px;line-height:1;" aria-hidden="true">🪵</div>
+      <div>
+        <h3 id="firewood-heading">Firewood for Sale — Support Our Ministries</h3>
+        <p>Trunk load: <strong>$30</strong> · Pickup load: <strong>$100</strong>. All proceeds go directly to St. Barnabas ministries. <a href="mailto:info@sbumc.org" style="color:var(--teal);font-weight:600;">Contact us</a> or call <a href="tel:8174831667" style="color:var(--teal);font-weight:600;">(817) 483-1667</a> to arrange pickup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER REVEAL -->
+<section class="footer-expand" aria-label="Call to action">
+  <div class="footer-expand-media">
+    <img src="Hero_Cross-Slideshow%20(1)/community2.png" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="footer-expand-overlay" aria-hidden="true"></div>
+  <div class="footer-expand-content">
+    <h2>Ready to Find Your People?</h2>
+    <p>Come as you are. Jeans are welcome. You'll be greeted at the Connect Desk — no pressure, just warmth.</p>
+    <div class="footer-expand-btns">
+      <a href="visit.html" class="btn btn-gold">Plan Your Visit</a>
+      <a href="https://www.fellowshiponegiving.com/App/Form/c066c1e6-e48a-48db-b401-77e63dc53671" target="_blank" rel="noopener" class="btn btn-outline">Give Online</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="StBlogo.avif" alt="St. Barnabas United Methodist Church">
+      <p>A welcoming community in Arlington, TX — connecting people to God, to each other, and to the world since 1977.</p>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/stbarnabaseec" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="https://www.youtube.com/@sbumcarlington" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+        <a href="https://www.instagram.com/sbumcarlington/" target="_blank" rel="noopener" aria-label="Instagram">◉</a>
+      </div>
+      <a href="https://www.fellowshiponegiving.com/App/Form/c066c1e6-e48a-48db-b401-77e63dc53671" target="_blank" rel="noopener" class="footer-give">Give Here</a>
+      <div class="footer-subscribe-form">
+        <label for="footerEmail">Weekly Newsletter</label>
+        <div class="footer-subscribe-row">
+          <input type="email" id="footerEmail" class="footer-subscribe-input" placeholder="Your email address" autocomplete="email" required>
+          <button type="button" class="footer-subscribe-btn" onclick="footerSubscribe(this)">Subscribe</button>
+        </div>
+        <p class="footer-subscribe-msg" id="footerSubMsg"></p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="ministries.html">Ministries</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="visit.html">Plan Your Visit</a></li>
+        <li><a href="give.html">Give</a></li>
+        <li><a href="eec.html">Early Education Center</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Contact Us</h4>
+      <p>📍 5011 W Pleasant Ridge Rd<br>Arlington, TX 76016</p>
+      <p>📞 <a href="tel:8174831667">(817) 483-1667</a></p>
+      <p>✉️ <a href="mailto:info@sbumc.org">info@sbumc.org</a></p>
+      <a href="mailto:info@sbumc.org" class="footer-contact-btn">&#9993; Send a Message</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 St. Barnabas United Methodist Church · Arlington, TX</p>
+    <p>Built by <a href="https://mikedoessites.com" style="color:rgba(255,255,255,0.5);">MikeDoesSites</a></p>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', function() {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>
+
+<script>
+/* ── SCROLL EXPANSION HERO ── */
+(function() {
+  var hero = document.getElementById('scrollHero');
+  if (!hero) return;
+  var scrollBg    = document.getElementById('scrollBg');
+  var scrollMedia = document.getElementById('scrollMedia');
+  var scrollOvl   = document.getElementById('scrollMediaOverlay');
+  var titleL      = document.getElementById('heroTitleL');
+  var titleR      = document.getElementById('heroTitleR');
+  var heroBtns    = document.getElementById('heroBtns');
+  var scrollHint  = document.getElementById('scrollHint');
+  var eyebrow     = document.getElementById('heroEyebrow');
+  var heroSub     = document.getElementById('heroSub');
+  var hsPrev      = document.getElementById('hsPrev');
+  var hsNextBtn   = document.getElementById('hsNext');
+  var hsDots      = document.getElementById('hsDots');
+
+  var progress = 0;
+  var expanded = false;
+  var touchY   = 0;
+  var isMobile = window.innerWidth < 768;
+
+  window.addEventListener('resize', function() { isMobile = window.innerWidth < 768; });
+
+  function applyProgress(p) {
+    var mw = 300 + p * (isMobile ? 650 : 1250);
+    var mh = 400 + p * (isMobile ? 200 : 400);
+    var tx = p * (isMobile ? 180 : 150);
+    mw = Math.min(mw, window.innerWidth  * 0.96);
+    mh = Math.min(mh, window.innerHeight * 0.88);
+
+    scrollMedia.style.width        = mw + 'px';
+    scrollMedia.style.height       = mh + 'px';
+    scrollMedia.style.borderRadius = ((1 - p) * 16) + 'px';
+
+    if (scrollBg)  scrollBg.style.opacity  = String(1 - p);
+    if (scrollOvl) scrollOvl.style.opacity = String(Math.max(0, 0.4 - p * 0.4));
+
+    if (titleL) titleL.style.transform = 'translateX(-' + tx + 'vw)';
+    if (titleR) titleR.style.transform = 'translateX('  + tx + 'vw)';
+
+    var fade1 = Math.max(0, 1 - p * 3);
+    if (eyebrow)    eyebrow.style.opacity    = String(fade1);
+    if (heroSub)    heroSub.style.opacity    = String(fade1);
+    if (scrollHint) scrollHint.style.opacity = String(Math.max(0, 1 - p * 4));
+
+    /* Nav fades in after 70% expansion */
+    var navOp = p > 0.7 ? ((p - 0.7) / 0.3) : 0;
+    if (hsPrev)    hsPrev.style.opacity    = String(navOp);
+    if (hsNextBtn) hsNextBtn.style.opacity = String(navOp);
+    if (hsDots)    hsDots.style.opacity    = String(navOp);
+
+    if (p >= 1) {
+      if (heroBtns) { heroBtns.style.opacity = '1'; heroBtns.style.pointerEvents = 'auto'; }
+    } else {
+      if (heroBtns) { heroBtns.style.opacity = '0'; heroBtns.style.pointerEvents = 'none'; }
+    }
+  }
+
+  function onWheel(e) {
+    if (expanded && e.deltaY < 0 && window.scrollY <= 5) {
+      expanded = false; progress = 1; e.preventDefault(); return;
+    }
+    if (!expanded) {
+      e.preventDefault();
+      progress = Math.min(Math.max(progress + e.deltaY * 0.0009, 0), 1);
+      applyProgress(progress);
+      if (progress >= 1) expanded = true;
+    }
+  }
+
+  function onTouchStart(e) { touchY = e.touches[0].clientY; }
+
+  function onTouchMove(e) {
+    if (!touchY) return;
+    var y  = e.touches[0].clientY;
+    var dy = touchY - y;
+    if (expanded && dy < -20 && window.scrollY <= 5) {
+      expanded = false; e.preventDefault(); return;
+    }
+    if (!expanded) {
+      e.preventDefault();
+      var factor = dy < 0 ? 0.008 : 0.005;
+      progress = Math.min(Math.max(progress + dy * factor, 0), 1);
+      applyProgress(progress);
+      if (progress >= 1) expanded = true;
+      touchY = y;
+    }
+  }
+
+  function onTouchEnd() { touchY = 0; }
+  function onScroll()   { if (!expanded) window.scrollTo(0, 0); }
+
+  window.addEventListener('wheel',      onWheel,      { passive: false });
+  window.addEventListener('scroll',     onScroll);
+  window.addEventListener('touchstart', onTouchStart, { passive: false });
+  window.addEventListener('touchmove',  onTouchMove,  { passive: false });
+  window.addEventListener('touchend',   onTouchEnd);
+
+  /* Initial state */
+  applyProgress(0);
+  if (hsPrev)    hsPrev.style.opacity    = '0';
+  if (hsNextBtn) hsNextBtn.style.opacity = '0';
+  if (hsDots)    hsDots.style.opacity    = '0';
+})();
+</script>
+<script>
+(function(){
+  var slides=document.querySelectorAll('.hs-slide');
+  var dotsEl=document.getElementById('hsDots');
+  if(!slides.length||!dotsEl)return;
+  var cur=0,timer;
+  slides.forEach(function(_,i){
+    var d=document.createElement('button');
+    d.className='hs-dot'+(i===0?' hs-on':'');
+    d.setAttribute('aria-label','Slide '+(i+1));
+    d.onclick=function(){goTo(i);};
+    dotsEl.appendChild(d);
+  });
+  function goTo(n){
+    slides[cur].classList.remove('hs-active');
+    dotsEl.children[cur].classList.remove('hs-on');
+    cur=(n+slides.length)%slides.length;
+    slides[cur].classList.add('hs-active');
+    dotsEl.children[cur].classList.add('hs-on');
+    reset();
+  }
+  function reset(){clearInterval(timer);timer=setInterval(function(){goTo(cur+1);},4500);}
+  window.hsNav=function(d){goTo(cur+d);};
+  reset();
+})();
+</script>
+<script>
+/* ── FOOTER REVEAL EXPAND ── */
+(function() {
+  var section = document.querySelector('.footer-expand');
+  if (!section) return;
+  var media   = section.querySelector('.footer-expand-media');
+  var content = section.querySelector('.footer-expand-content');
+  if (!media || !content) return;
+
+  var triggered = false;
+  function update() {
+    if (triggered) return;
+    var rect = section.getBoundingClientRect();
+    var vh   = window.innerHeight;
+    var raw  = 1 - (rect.bottom / (vh + rect.height));
+    var p    = Math.min(Math.max(raw * 2.2, 0), 1);
+
+    var isMob = window.innerWidth < 768;
+    var w = 280 + p * (isMob ? 340 : 920);
+    var h = 200 + p * (isMob ? 180 : 280);
+    w = Math.min(w, section.offsetWidth);
+    h = Math.min(h, section.offsetHeight);
+
+    media.style.width        = w + 'px';
+    media.style.height       = h + 'px';
+    media.style.borderRadius = ((1 - p) * 16) + 'px';
+
+    if (p >= 0.85) {
+      content.classList.add('fe-visible');
+      triggered = true;
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+})();
+</script>
+
+<script>
+function footerSubscribe(btn) {
+  var input = btn.closest('.footer-subscribe-form').querySelector('input[type="email"]');
+  var msg   = btn.closest('.footer-subscribe-form').querySelector('.footer-subscribe-msg');
+  if (!input.validity.valid || !input.value) {
+    msg.textContent = 'Please enter a valid email address.';
+    msg.className = 'footer-subscribe-msg error';
+    return;
+  }
+  var email = encodeURIComponent(input.value);
+  window.open('https://visitor.constantcontact.com/d.jsp?m=1119257309254&p=oi&ea=' + email, '_blank', 'width=600,height=500,noopener');
+  msg.textContent = '\u2713 Opening signup — one more step in the new window!';
+  msg.className = 'footer-subscribe-msg success';
+  input.value = '';
+  setTimeout(function(){ msg.textContent = ''; msg.className = 'footer-subscribe-msg'; }, 5000);
+}
+</script>
+
+</body>
+</html>
